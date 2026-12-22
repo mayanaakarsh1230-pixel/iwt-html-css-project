@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outbound — The Slow Travel Club</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid px-md-5">
+      <a class="navbar-brand" onclick="navigateTo('home')">
+        <span>✦</span> OUTBOUND
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item">
+            <a class="nav-link" id="nav-destinations" onclick="navigateTo('destinations')">Destinations</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" id="nav-trips" onclick="navigateTo('trips')">Small-group trips</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" id="nav-approach" onclick="navigateTo('approach')">Our approach</a>
+          </li>
+        </ul>
+        <div class="d-flex align-items-center mt-3 mt-lg-0">
+          <button class="btn-plan-trip" data-bs-toggle="modal" data-bs-target="#planTripModal">
+            Plan a trip <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 1: HOME PAGE                                                     -->
+  <!-- ===================================================================== -->
+  <main id="page-home" class="page-view active">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container px-md-5">
+        <div class="row">
+          <div class="col-lg-8">
+            <div class="hero-subtitle">✦ The Slow Travel Club</div>
+            <h1 class="hero-title">Go a little further.</h1>
+            <p class="hero-text">Small group journeys for people who want to see more and rush less.</p>
+            <button class="btn-explore" onclick="navigateTo('trips')">
+              Explore trips <i class="bi bi-arrow-right ms-2"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating Trip Finder Search Bar -->
+    <div class="container search-bar-container px-md-5">
+      <div class="search-bar-inner">
+        <div class="row align-items-center g-3">
+          <div class="col-lg-3 col-md-12">
+            <span class="search-bar-title">Trip Finder</span>
+            <h3 class="search-bar-heading">Find your next trip</h3>
+          </div>
+          <div class="col-lg-3 col-md-4 search-field-col">
+            <div class="search-field-label">Destination</div>
+            <select id="homeSearchDest" class="form-select search-select">
+              <option value="all" selected>Anywhere</option>
+              <option value="dolomites">Italian Dolomites</option>
+              <option value="japan">Rural Japan</option>
+              <option value="azores">The Azores</option>
+              <option value="scotland">Scottish Highlands</option>
+              <option value="oaxaca">Oaxaca, Mexico</option>
+              <option value="patagonia">Patagonia, Argentina</option>
+              <option value="morocco">Atlas Mountains, Morocco</option>
+              <option value="norway">Lofoten Islands, Norway</option>
+              <option value="newzealand">South Island, New Zealand</option>
+              <option value="bhutan">Bhutan</option>
+            </select>
+          </div>
+          <div class="col-lg-3 col-md-4 search-field-col">
+            <div class="search-field-label">When</div>
+            <select id="homeSearchWhen" class="form-select search-select">
+              <option value="all" selected>Any month</option>
+              <option value="Q1">January - March</option>
+              <option value="Q2">April - June</option>
+              <option value="Q3">July - September</option>
+              <option value="Q4">October - December</option>
+            </select>
+          </div>
+          <div class="col-lg-2 col-md-4 search-field-col">
+            <div class="search-field-label">Travelers</div>
+            <select id="homeSearchTravelers" class="form-select search-select">
+              <option value="1">1 traveler</option>
+              <option value="2" selected>2 travelers</option>
+              <option value="4">3-4 travelers</option>
+              <option value="6">5+ travelers</option>
+            </select>
+          </div>
+          <div class="col-lg-1 col-md-12">
+            <button class="btn-find-trips d-flex justify-content-center align-items-center" onclick="runHomeSearch()" title="Search Trips">
+              <i class="bi bi-search text-white me-2 d-lg-none"></i>
+              <span class="d-lg-none">Search Trips</span>
+              <i class="bi bi-search text-white d-none d-lg-inline"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 01 / The Destinations (3 Featured) -->
+    <section class="section-padding">
+      <div class="container px-md-5">
+        <div class="row align-items-end mb-5">
+          <div class="col-md-8">
+            <div class="section-label">01 / The Destinations</div>
+            <h2 class="section-title mb-2">Places worth slowing down for.</h2>
+            <p class="section-subtitle mb-0">Three places to start. Click any destination to explore the full journey & package.</p>
+          </div>
+          <div class="col-md-4 text-md-end text-start mt-3 mt-md-0">
+            <a class="link-arrow" onclick="navigateTo('destinations')">
+              All destinations (10) <i class="bi bi-arrow-up-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="row g-4" id="featuredDestinationsGrid">
+          <!-- Populated dynamically from destinationsData (first 3) -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Split Landscape / Featured Itinerary Banner -->
+    <section class="container-fluid p-0">
+      <div class="row g-0">
+        <div class="col-md-6 split-image-col" onclick="openPackageDetail('dolomites')" title="View Italian Dolomites Package"></div>
+        <div class="col-md-6">
+          <div class="itinerary-card">
+            <div class="section-label">Featured Journey</div>
+            <h2 class="itinerary-title">A week in the high country.</h2>
+            <p class="itinerary-desc">Follow an expert alpine guide through the Italian Dolomites, transitioning from quiet green valleys to breathtaking family-run mountain huts.</p>
+            <div class="itinerary-meta">7 DAYS &nbsp;|&nbsp; EASY – MODERATE HIKING &nbsp;|&nbsp; MAX 12 GUESTS</div>
+            <button class="btn-itinerary" onclick="openPackageDetail('dolomites')">
+              View Itinerary <i class="bi bi-arrow-right ms-2"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / The Outbound Way -->
+    <section class="section-padding">
+      <div class="container px-md-5">
+        <div class="row align-items-end mb-5">
+          <div class="col-md-8">
+            <div class="section-label">02 / The Outbound Way</div>
+            <h2 class="section-title mb-0">Small groups. More time.</h2>
+          </div>
+          <div class="col-md-4 text-md-end text-start mt-3 mt-md-0">
+            <a class="link-arrow" onclick="navigateTo('approach')">
+              Read our approach <i class="bi bi-arrow-up-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+        <div class="row g-5">
+          <div class="col-md-4">
+            <div class="feature-icon-wrapper"><i class="bi bi-people-fill"></i></div>
+            <h4 class="feature-title">No more than 12</h4>
+            <p class="feature-text">A small group makes it easier to get to know each other and stay in intimate boutique places bigger tours pass by.</p>
+          </div>
+          <div class="col-md-4">
+            <div class="feature-icon-wrapper"><i class="bi bi-compass-fill"></i></div>
+            <h4 class="feature-title">Local guides</h4>
+            <p class="feature-text">Travel with expert guides who live nearby and know the secret trails, the best views, and exactly where to stop for lunch.</p>
+          </div>
+          <div class="col-md-4">
+            <div class="feature-icon-wrapper"><i class="bi bi-clock-fill"></i></div>
+            <h4 class="feature-title">Time to wander</h4>
+            <p class="feature-text">The itinerary leaves space for a long lunch, an unplanned detour, or a relaxed afternoon on your own terms.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 2: ALL DESTINATIONS (10 DESTINATIONS)                            -->
+  <!-- ===================================================================== -->
+  <section id="page-destinations" class="page-view">
+    <div class="subpage-hero">
+      <div class="container px-md-5">
+        <div class="hero-subtitle">✦ Curated Regions</div>
+        <h1 class="hero-title" style="font-size: clamp(2.4rem, 5vw, 3.6rem);">All 10 Destinations.</h1>
+        <p class="hero-text mb-0">Every route is scouted on foot and anchored in family-run stays. Click any destination to read the full package details and day-by-day journey.</p>
+      </div>
+    </div>
+
+    <div class="container px-md-5 section-padding">
+      <!-- Region Filter Bar -->
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+        <div class="d-flex flex-wrap gap-2" id="regionFilterButtons">
+          <button class="filter-pill active" onclick="filterDestinationsByRegion('All', this)">All (10)</button>
+          <button class="filter-pill" onclick="filterDestinationsByRegion('Europe', this)">Europe</button>
+          <button class="filter-pill" onclick="filterDestinationsByRegion('Asia', this)">Asia</button>
+          <button class="filter-pill" onclick="filterDestinationsByRegion('Americas', this)">Americas</button>
+          <button class="filter-pill" onclick="filterDestinationsByRegion('Africa', this)">Africa</button>
+          <button class="filter-pill" onclick="filterDestinationsByRegion('Oceania', this)">Oceania</button>
+        </div>
+        <div class="text-muted small fw-semibold" id="destinationsCountLabel">Showing 10 destinations</div>
+      </div>
+
+      <div class="row g-4" id="allDestinationsGrid">
+        <!-- Populated with all 10 destinations -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 3: SMALL-GROUP TRIPS / SEARCH RESULTS                            -->
+  <!-- ===================================================================== -->
+  <section id="page-trips" class="page-view">
+    <div class="subpage-hero">
+      <div class="container px-md-5">
+        <div class="hero-subtitle">✦ Small-Group Departures</div>
+        <h1 class="hero-title" style="font-size: clamp(2.4rem, 5vw, 3.6rem);">Explore Small-Group Trips.</h1>
+        <p class="hero-text mb-0">Capped at 12 travelers, led by local experts, and paced for genuine connection. Filter by destination, season, or difficulty.</p>
+      </div>
+    </div>
+
+    <div class="container px-md-5 py-5">
+      <!-- Interactive Filter Bar -->
+      <div class="bg-white p-4 rounded border mb-5 shadow-sm">
+        <div class="row g-3 align-items-end">
+          <div class="col-md-3">
+            <label class="search-field-label">Destination</label>
+            <select id="tripsFilterDest" class="form-select" onchange="renderTripsPage()">
+              <option value="all">All Destinations</option>
+              <option value="dolomites">Italian Dolomites</option>
+              <option value="japan">Rural Japan</option>
+              <option value="azores">The Azores</option>
+              <option value="scotland">Scottish Highlands</option>
+              <option value="oaxaca">Oaxaca, Mexico</option>
+              <option value="patagonia">Patagonia, Argentina</option>
+              <option value="morocco">Atlas Mountains, Morocco</option>
+              <option value="norway">Lofoten Islands, Norway</option>
+              <option value="newzealand">South Island, New Zealand</option>
+              <option value="bhutan">Bhutan</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="search-field-label">Season / When</label>
+            <select id="tripsFilterWhen" class="form-select" onchange="renderTripsPage()">
+              <option value="all">Any Month</option>
+              <option value="Q1">January - March</option>
+              <option value="Q2">April - June</option>
+              <option value="Q3">July - September</option>
+              <option value="Q4">October - December</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="search-field-label">Difficulty</label>
+            <select id="tripsFilterDifficulty" class="form-select" onchange="renderTripsPage()">
+              <option value="all">Any Pace</option>
+              <option value="Easy">Easy – Moderate</option>
+              <option value="Moderate">Moderate</option>
+              <option value="Challenging">Challenging</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <button class="btn w-100 py-2" style="background-color: var(--bg-cream-dark); font-weight: 600;" onclick="resetTripFilters()">
+              <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Filters
+            </button>
+          </div>
+        </div>
+        <div id="activeSearchSummary" class="mt-3 pt-3 border-top small text-muted d-flex justify-content-between align-items-center">
+          <span>Showing all available trips</span>
+        </div>
+      </div>
+
+      <div class="row g-4" id="tripsGrid">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 4: OUR APPROACH                                                  -->
+  <!-- ===================================================================== -->
+  <section id="page-approach" class="page-view">
+    <div class="subpage-hero">
+      <div class="container px-md-5">
+        <div class="hero-subtitle">✦ Philosophy & Ethos</div>
+        <h1 class="hero-title" style="font-size: clamp(2.4rem, 5vw, 3.6rem);">Why we travel slow.</h1>
+        <p class="hero-text mb-0">Most group tours cram six cities into seven days. We stay in one region long enough to learn the baker's name and walk the trails after the day-trippers leave.</p>
+      </div>
+    </div>
+
+    <!-- Core Pillars -->
+    <div class="container px-md-5 section-padding">
+      <div class="row mb-5">
+        <div class="col-lg-7">
+          <div class="section-label">Our Four Promises</div>
+          <h2 class="section-title">Designed for depth, not checklists.</h2>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="pillar-card">
+            <div class="feature-icon-wrapper"><i class="bi bi-people-fill"></i></div>
+            <h3 class="h4 mb-3">1. Strictly Capped at 12 Travelers</h3>
+            <p class="feature-text mb-0">Twelve is the sweet spot. We fit around a single wooden table at a family trattoria, ride in one nimble van instead of a 50-seat coach, and stay in historic ryokans and alpine rifugios that large tour operators can't book.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="pillar-card">
+            <div class="feature-icon-wrapper"><i class="bi bi-compass-fill"></i></div>
+            <h3 class="h4 mb-3">2. Resident Local Guides</h3>
+            <p class="feature-text mb-0">We never fly in outside tour leaders. Your guide lives in the region you're exploring—whether it's a third-generation Dolomites mountaineer or a cultural historian in Kyoto—giving you genuine local context and friendships.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="pillar-card">
+            <div class="feature-icon-wrapper"><i class="bi bi-hourglass-split"></i></div>
+            <h3 class="h4 mb-3">3. Built-In Breathing Room</h3>
+            <p class="feature-text mb-0">No 6:00 AM luggage calls every morning. We stay 2–3 nights per base, build unscheduled afternoons into every itinerary, and prioritize scenic walks and long regional meals over rushed museum sprints.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="pillar-card">
+            <div class="feature-icon-wrapper"><i class="bi bi-tree-fill"></i></div>
+            <h3 class="h4 mb-3">4. Community-First Footprint</h3>
+            <p class="feature-text mb-0">Over 82% of your trip fee stays directly with locally owned guesthouses, family farms, trail conservation funds, and independent guides. We also offset 100% of ground transport emissions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Strip -->
+    <div class="stat-banner">
+      <div class="container px-md-5">
+        <div class="row g-4 text-center">
+          <div class="col-6 col-md-3">
+            <div class="stat-number">12</div>
+            <div class="small text-uppercase mt-2" style="letter-spacing: 0.1rem; opacity: 0.8;">Max Group Size</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-number">82%</div>
+            <div class="small text-uppercase mt-2" style="letter-spacing: 0.1rem; opacity: 0.8;">Spent Locally</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-number">10</div>
+            <div class="small text-uppercase mt-2" style="letter-spacing: 0.1rem; opacity: 0.8;">Handpicked Regions</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-number">4.9★</div>
+            <div class="small text-uppercase mt-2" style="letter-spacing: 0.1rem; opacity: 0.8;">Traveler Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQs Accordion -->
+    <div class="container px-md-5 section-padding">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <div class="section-label">Common Questions</div>
+          <h2 class="section-title mb-3">Travel FAQs</h2>
+          <p class="text-muted">Everything you should know before booking your first Outbound journey.</p>
+          <button class="btn-explore mt-2" onclick="navigateTo('trips')">Browse All Trips <i class="bi bi-arrow-right ms-2"></i></button>
+        </div>
+        <div class="col-lg-8">
+          <div class="accordion" id="approachFaq">
+            <div class="accordion-item mb-3 border rounded">
+              <h2 class="accordion-header">
+                <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                  Can I join as a solo traveler?
+                </button>
+              </h2>
+              <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#approachFaq">
+                <div class="accordion-body text-muted">
+                  Yes! Around 45% of our guests travel solo. You can opt to share a twin room with a same-gender traveler at no extra charge, or book a private room supplement.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item mb-3 border rounded">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                  How fit do I need to be for the hikes?
+                </button>
+              </h2>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#approachFaq">
+                <div class="accordion-body text-muted">
+                  Most trips are rated Easy–Moderate (3–5 hours of relaxed walking with scenic breaks). Luggage is always transferred for you by van so you only carry a light daypack.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item mb-3 border rounded">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                  What is your cancellation & booking policy?
+                </button>
+              </h2>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#approachFaq">
+                <div class="accordion-body text-muted">
+                  A 20% deposit holds your spot. You can transfer dates free of charge up to 60 days before departure, or receive a full refund within 14 days of booking.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 5: FULL PACKAGE & WHOLE JOURNEY DETAIL PAGE                      -->
+  <!-- ===================================================================== -->
+  <section id="page-detail" class="page-view">
+    <!-- Dynamic Hero -->
+    <div id="detailHero" class="detail-hero">
+      <div class="container px-md-5">
+        <button class="btn btn-sm btn-outline-light rounded-pill px-3 mb-4" onclick="goBackFromDetail()">
+          <i class="bi bi-arrow-left me-1"></i> Back
+        </button>
+        <div id="detailRegion" class="hero-subtitle mb-2"></div>
+        <h1 id="detailTitle" class="hero-title mb-3"></h1>
+        <p id="detailTagline" class="hero-text mb-0"></p>
+      </div>
+    </div>
+
+    <div class="container px-md-5 py-5">
+      <!-- Quick Package Stats Row -->
+      <div class="row g-3 mb-5">
+        <div class="col-6 col-lg-3">
+          <div class="quick-stat-box">
+            <div class="quick-stat-label"><i class="bi bi-calendar3 me-1"></i> Duration</div>
+            <div id="statDuration" class="quick-stat-value"></div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="quick-stat-box">
+            <div class="quick-stat-label"><i class="bi bi-activity me-1"></i> Activity Pace</div>
+            <div id="statDifficulty" class="quick-stat-value"></div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="quick-stat-box">
+            <div class="quick-stat-label"><i class="bi bi-people me-1"></i> Group Size</div>
+            <div id="statGroup" class="quick-stat-value">Max 12 Travelers</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="quick-stat-box">
+            <div class="quick-stat-label"><i class="bi bi-sun me-1"></i> Best Months</div>
+            <div id="statBestMonths" class="quick-stat-value"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-5">
+        <!-- Main Left Column: Overview, Whole Journey Timeline, Inclusions, Practical Info -->
+        <div class="col-lg-8">
+          <!-- Package Overview -->
+          <div class="mb-5">
+            <div class="section-label">The Package Idea</div>
+            <h2 class="section-title mb-3" style="font-size: 2.1rem;">What this journey is all about</h2>
+            <p id="detailOverview" class="text-muted" style="font-size: 1.02rem; line-height: 1.8;"></p>
+            <div class="row g-3 mt-3" id="detailHighlights">
+              <!-- Key Highlights -->
+            </div>
+          </div>
+
+          <!-- Whole Journey Day-by-Day -->
+          <div class="mb-5">
+            <div class="section-label">Day-by-Day Breakdown</div>
+            <h2 class="section-title mb-4" style="font-size: 2.1rem;">Your Whole Journey Explained</h2>
+            <div class="timeline-wrapper" id="detailItineraryTimeline">
+              <!-- Populated day by day -->
+            </div>
+          </div>
+
+          <!-- What's Included / Not Included -->
+          <div class="mb-5">
+            <div class="section-label">Transparent Pricing</div>
+            <h2 class="section-title mb-4" style="font-size: 2.1rem;">What's Included in Your Package</h2>
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="bg-white p-4 rounded border h-100">
+                  <h5 class="serif-heading text-success mb-3"><i class="bi bi-check-circle-fill me-2"></i>Included</h5>
+                  <ul id="detailIncluded" class="list-unstyled mb-0 small text-muted d-flex flex-column gap-2"></ul>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="bg-white p-4 rounded border h-100">
+                  <h5 class="serif-heading text-secondary mb-3"><i class="bi bi-dash-circle me-2"></i>Not Included</h5>
+                  <ul id="detailExcluded" class="list-unstyled mb-0 small text-muted d-flex flex-column gap-2"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Practical Travel Essentials -->
+          <div class="bg-white p-4 p-md-5 rounded border">
+            <div class="section-label">Good to Know</div>
+            <h3 class="serif-heading mb-4">Essential Details for Travelers</h3>
+            <div class="row g-4 small">
+              <div class="col-md-6">
+                <div class="fw-bold text-dark mb-1"><i class="bi bi-house-heart text-danger me-2"></i>Where You'll Stay</div>
+                <p id="detailStay" class="text-muted mb-0"></p>
+              </div>
+              <div class="col-md-6">
+                <div class="fw-bold text-dark mb-1"><i class="bi bi-airplane text-danger me-2"></i>Arrival & Departure Airport</div>
+                <p id="detailAirport" class="text-muted mb-0"></p>
+              </div>
+              <div class="col-md-6">
+                <div class="fw-bold text-dark mb-1"><i class="bi bi-backpack text-danger me-2"></i>What to Pack</div>
+                <p id="detailPacking" class="text-muted mb-0"></p>
+              </div>
+              <div class="col-md-6">
+                <div class="fw-bold text-dark mb-1"><i class="bi bi-cup-hot text-danger me-2"></i>Food & Pace</div>
+                <p id="detailFood" class="text-muted mb-0"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Right Sidebar: Booking & Calculator -->
+        <div class="col-lg-4">
+          <div class="booking-sidebar">
+            <div class="section-label mb-1">All-Inclusive Land Package</div>
+            <div class="d-flex align-items-baseline gap-2 mb-3">
+              <span id="sidebarPrice" class="serif-heading" style="font-size: 2.3rem; color: var(--forest-green);"></span>
+              <span class="text-muted small">/ person</span>
+            </div>
+            <p class="small text-muted mb-4">Includes boutique stays, local guide, luggage transfers, and curated regional meals.</p>
+
+            <form id="quickReserveForm" onsubmit="handleQuickReserve(event)">
+              <div class="mb-3">
+                <label class="search-field-label">Select Departure</label>
+                <select id="reserveDate" class="form-select form-select-sm"></select>
+              </div>
+              <div class="mb-3">
+                <label class="search-field-label">Number of Travelers</label>
+                <select id="reserveCount" class="form-select form-select-sm" onchange="updateSidebarTotal()">
+                  <option value="1">1 Traveler</option>
+                  <option value="2" selected>2 Travelers</option>
+                  <option value="3">3 Travelers</option>
+                  <option value="4">4 Travelers</option>
+                </select>
+              </div>
+              <div class="d-flex justify-content-between align-items-center py-3 border-top border-bottom mb-3">
+                <span class="small fw-semibold">Estimated Total</span>
+                <span id="sidebarTotal" class="fw-bold fs-5" style="color: var(--forest-green);"></span>
+              </div>
+              <button type="submit" class="btn-explore w-100 text-center">
+                Reserve This Journey <i class="bi bi-arrow-right ms-2"></i>
+              </button>
+            </form>
+            <div id="reserveConfirmation" class="alert alert-success mt-3 mb-0 small d-none">
+              <i class="bi bi-check-circle-fill me-1"></i>
+              <strong>Spot Held!</strong> Our trip specialist will email your detailed dossier within 24 hours.
+            </div>
+            <div class="text-center mt-3">
+              <small class="text-muted"><i class="bi bi-shield-check me-1"></i>Free date changes up to 60 days prior</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SHARED NEWSLETTER / POSTCARD SECTION                                  -->
+  <!-- ===================================================================== -->
+  <section class="postcard-section">
+    <div class="container px-md-5">
+      <div class="row align-items-center g-4">
+        <div class="col-md-6">
+          <span class="section-label">THE OUTBOUND POST</span>
+          <h3 class="postcard-title">A postcard from somewhere.</h3>
+          <p class="postcard-subtitle mb-0">New routes and stories from our guides, delivered once a month.</p>
+        </div>
+        <div class="col-md-6 d-flex flex-column align-items-md-end">
+          <div class="w-100" style="max-width: 500px;" id="newsletterContainer">
+            <form class="newsletter-form" id="newsletterForm" onsubmit="handleSubscribe(event)">
+              <input type="email" id="newsletterEmail" class="newsletter-input" placeholder="Your email" required>
+              <button type="submit" id="subscribeBtn" class="btn-subscribe">
+                Subscribe <i class="bi bi-arrow-right ms-1"></i>
+              </button>
+            </form>
+            <div id="subscribedMessage" class="subscribed-banner d-none">
+              <i class="bi bi-check-circle-fill fs-5 text-success"></i>
+              <span>You are subscribed! Welcome to The Outbound Post.</span>
+            </div>
+            <div class="form-disclaimer" id="newsletterDisclaimer">Unsubscribe at any time.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SHARED FOOTER                                                         -->
+  <!-- ===================================================================== -->
+  <footer class="footer">
+    <div class="container px-md-5">
+      <div class="row g-5">
+        <div class="col-lg-5 col-md-12">
+          <a class="footer-brand" onclick="navigateTo('home')">
+            <span>✦</span> OUTBOUND
+          </a>
+          <p class="footer-brand-text">Small group travel with room to explore the world's most authentic corners.</p>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <div class="footer-col-title">Explore</div>
+          <ul class="footer-links">
+            <li><a onclick="navigateTo('destinations')">Destinations</a></li>
+            <li><a onclick="navigateTo('trips')">Small-group trips</a></li>
+            <li><a onclick="navigateTo('approach')">Our approach</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <div class="footer-col-title">Trip Help</div>
+          <ul class="footer-links">
+            <li><a data-bs-toggle="modal" data-bs-target="#planTripModal">Contact</a></li>
+            <li><a onclick="navigateTo('approach')">Travel FAQs</a></li>
+            <li><a onclick="navigateTo('approach')">Booking terms</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <div class="footer-col-title">Follow</div>
+          <ul class="footer-links">
+            <li><a href="https://instagram.com" target="_blank"><i class="bi bi-instagram me-2"></i>Instagram</a></li>
+            <li><a href="https://pinterest.com" target="_blank"><i class="bi bi-pinterest me-2"></i>Pinterest</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <div>&copy; 2026 Outbound Travel Co. All rights reserved.</div>
+        <div class="mt-3 mt-md-0">
+          <a onclick="navigateTo('approach')">Privacy policy</a>
+          <a onclick="navigateTo('approach')">Terms of use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- PLAN A TRIP MODAL                                                     -->
+  <!-- ===================================================================== -->
+  <div class="modal fade" id="planTripModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0" style="background-color: var(--bg-cream);">
+        <div class="modal-header border-0 pb-0 px-4 pt-4">
+          <div>
+            <div class="section-label mb-1">Custom & Group Inquiries</div>
+            <h4 class="modal-title serif-heading">Plan your slow journey</h4>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="planTripForm" onsubmit="handlePlanTripSubmit(event)">
+            <div class="mb-3">
+              <label class="search-field-label">Your Name</label>
+              <input type="text" class="form-control" placeholder="e.g., Maya Lin" required>
+            </div>
+            <div class="mb-3">
+              <label class="search-field-label">Email Address</label>
+              <input type="email" class="form-control" placeholder="you@example.com" required>
+            </div>
+            <div class="mb-3">
+              <label class="search-field-label">Dream Destination</label>
+              <select class="form-select">
+                <option>Italian Dolomites</option>
+                <option>Rural Japan</option>
+                <option>The Azores</option>
+                <option>Scottish Highlands</option>
+                <option>Oaxaca, Mexico</option>
+                <option>Not sure yet — surprise me</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="search-field-label">Tell us about your pace</label>
+              <textarea class="form-control" rows="3" placeholder="Preferred dates, group size, interests..."></textarea>
+            </div>
+            <button type="submit" class="btn-explore w-100">Send Inquiry <i class="bi bi-arrow-right ms-2"></i></button>
+          </form>
+          <div id="planTripSuccess" class="alert alert-success d-none mb-0">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            <strong>Request Received!</strong> One of our regional travel designers will reach out within 24 hours.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Application Data & Interactive Logic -->
+  <script>
+    // 10 Curated Destinations with Full Package & Journey Breakdown
+    const destinationsData = [
+      {
+        id: 'dolomites',
+        num: '01',
+        name: 'Italian Dolomites',
+        country: 'Italy',
+        region: 'Europe',
+        featured: true,
+        price: 3250,
+        days: 7,
+        difficulty: 'Easy – Moderate',
+        difficultyKey: 'Easy',
+        seasons: ['Q2', 'Q3'],
+        bestMonths: 'June – September',
+        departures: ['June 14 – 20, 2027', 'July 19 – 25, 2027', 'September 6 – 12, 2027'],
+        image: 'https://images.unsplash.com/photo-1533587834155-f86a4276f5f3?auto=format&fit=crop&w=1000&q=80',
+        shortDesc: 'Hike high alpine pastures and spend the night in cozy family-run mountain huts.',
+        tagline: 'A 7-day slow traverse through dramatic limestone spires, wildflower meadows, and South Tyrolean hospitality.',
+        overview: 'This journey is designed for travelers who want the magic of hut-to-hut alpine trekking without carrying heavy backpacks or rushing past the views. Led by a local South Tyrolean mountain guide, you will walk scenic high-altitude trails between Cortina d’Ampezzo, Alpe di Siusi, and Val Gardena, ending each afternoon with homemade strudel, Ladin cuisine, and sunset views over jagged rose-tinted peaks.',
+        highlights: [
+          'Private guided walks around Tre Cime & Seceda ridgeline',
+          'Overnight stay in a historic high-mountain Rifugio',
+          'Luggage transferred ahead daily—walk with just a daypack',
+          'Ladin farm-to-table tasting dinner & mountain vineyard visit'
+        ],
+        itinerary: [
+          { day: 'Day 1', title: 'Arrival in Cortina d’Ampezzo', desc: 'Meet your guide and fellow travelers in the heart of the Dolomites. Enjoy an orientation stroll and a welcome dinner featuring hand-rolled casunziei pasta and Alto Adige wines.' },
+          { day: 'Day 2', title: 'Cinque Torri & Alpine Meadows', desc: 'Take a morning cable lift to the Cinque Torri rock towers. Walk a gentle 7 km loop through wildflowers and open-air WWI trails, stopping for polenta at a panoramic mountain hut.' },
+          { day: 'Day 3', title: 'Tre Cime di Lavaredo Circuit', desc: 'Our signature alpine day. Circle the iconic three limestone peaks at a relaxed pace (9 km) with sweeping views of turquoise glacial tarns and dramatic spires.' },
+          { day: 'Day 4', title: 'Lagazuoi Summit & Rifugio Overnight', desc: 'Ascend to Rifugio Lagazuoi (2,752m). Watch the famous "Enrosadira" alpenglow turn the peaks pink at sunset, followed by a cozy candlelit dinner above the clouds.' },
+          { day: 'Day 5', title: 'Descent to Val Gardena & Ladin Culture', desc: 'Walk down through larch forests into Val Gardena. Enjoy a free afternoon to visit woodcarving ateliers or relax in your boutique hotel’s alpine sauna.' },
+          { day: 'Day 6', title: 'Alpe di Siusi & Seceda Ridgeline', desc: 'Stroll across Europe’s largest high-altitude meadow with views of the Sassolungo massif. Celebrate our final evening with a multi-course South Tyrolean farewell feast.' },
+          { day: 'Day 7', title: 'Morning Espresso & Departure', desc: 'Enjoy a leisurely alpine breakfast before private group transfer back to Venice Marco Polo Airport (VCE) or Bolzano train station.' }
+        ],
+        included: ['6 nights in boutique 4★ alpine hotels & 1 iconic mountain rifugio', 'Daily hearty breakfasts, 4 trail lunches & 5 regional dinners', 'Certified local Dolomites mountain guide throughout', 'All private van transfers, cable cars & daily luggage portage'],
+        excluded: ['International flights to/from Venice (VCE)', 'Travel & hiking insurance', 'Personal drinks & lunches on 2 free afternoons'],
+        stay: 'Family-run timber boutique hotels in Cortina & Ortisei, plus one unforgettable night in a private-room mountain rifugio.',
+        airport: 'Fly into Venice Marco Polo (VCE) or Innsbruck (INN). Complimentary group shuttle departs Venice at 2:00 PM on Day 1.',
+        packing: 'Broken-in hiking boots, layered fleece/windbreaker, 20L daypack, trekking poles (available to borrow), and casual evening wear.',
+        food: 'A delicious blend of Italian and Austrian alpine traditions: fresh pasta, mountain cheeses, speck, apple strudel, and crisp local Pinot Bianco.'
+      },
+      {
+        id: 'japan',
+        num: '02',
+        name: 'Rural Japan',
+        country: 'Japan',
+        region: 'Asia',
+        featured: true,
+        price: 4100,
+        days: 9,
+        difficulty: 'Moderate',
+        difficultyKey: 'Moderate',
+        seasons: ['Q2', 'Q4'],
+        bestMonths: 'April – May & Oct – Nov',
+        departures: ['April 10 – 18, 2027', 'May 8 – 16, 2027', 'October 16 – 24, 2027'],
+        image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=80',
+        shortDesc: 'Walk old historical post roads and stay in welcoming family-run traditional ryokans.',
+        tagline: 'Trace the ancient Edo-era Nakasendo samurai trail through cedar forests, hot-spring villages, and quiet mountain inns.',
+        overview: 'Step away from neon crowds and discover Japan’s timeless countryside. Over nine unhurried days, you’ll walk cobbled segments of the historic Nakasendo highway connecting Kyoto and Tokyo, soak in steaming mineral onsens every evening, and dine on multi-course seasonal kaiseki prepared by multi-generational innkeepers.',
+        highlights: [
+          'Walk the preserved Edo post towns of Magome, Tsumago & Narai',
+          'Nightly stays in historic tatami ryokans with natural hot springs',
+          'Private soba noodle making & sake brewery tasting in Takayama',
+          'Intimate cedar-forest walks with a bilingual Japanese cultural guide'
+        ],
+        itinerary: [
+          { day: 'Day 1', title: 'Gather in Quiet Kyoto', desc: 'Arrive in Kyoto and meet your guide in a tucked-away wooden machiya tea house. Evening lantern walk through quiet backstreets followed by a seasonal obanzai welcome dinner.' },
+          { day: 'Day 2', title: 'Kyoto to the Kiso Valley', desc: 'Ride the scenic express train into the forested Japanese Alps. Arrive in Magome, a hillside post town of stone steps and waterwheels.' },
+          { day: 'Day 3', title: 'Walk Magome to Tsumago (8 km)', desc: 'Follow the mossy stone trail past bamboo groves and waterfalls, stopping at a traditional roadside tea house for roasted green tea and sweet chestnut treats.' },
+          { day: 'Day 4', title: 'Tsumago to Kiso Fukushima', desc: 'Wander quiet valley paths along the Kiso River. Unwind in an open-air cedar onsen overlooking the gorge before an exquisite 9-course kaiseki dinner.' },
+          { day: 'Day 5', title: 'Torii Pass & Narai-juku (7 km)', desc: 'Cross the wooded Torii Pass into Narai—known as the "town of a thousand inns"—with free time to explore lacquerware artisans and coffee roasters.' },
+          { day: 'Day 6', title: 'Alpine Train to Takayama', desc: 'Journey deeper into the Hida mountains. Explore Takayama’s morning riverside market and enjoy a private tasting at a 300-year-old family sake brewery.' },
+          { day: 'Day 7', title: 'Satoyama Cycling & Farmhouse Lunch', desc: 'Take an easy guided e-bike ride through terraced rice paddies and thatched farmhouses, sharing lunch with local village elders.' },
+          { day: 'Day 8', title: 'Kamikochi Valley Walk & Farewell Onsen', desc: 'Walk along crystal-clear glacial rivers beneath snow-dusted peaks in Kamikochi National Park. Toast the week at a celebratory farewell dinner.' },
+          { day: 'Day 9', title: 'Return to Tokyo or Kyoto', desc: 'Relaxed Japanese breakfast before seamless bullet train transfer back to Tokyo or Kyoto for onward travel.' }
+        ],
+        included: ['8 nights in curated traditional ryokans & boutique inns', 'All breakfasts, 5 local lunches & 7 multi-course kaiseki dinners', 'Bilingual Japanese guide & all regional rail/bus passes', 'Door-to-door luggage forwarding (Takkyubin) between towns'],
+        excluded: ['International airfare to Osaka (KIX) or Tokyo (HND)', 'Travel insurance', 'Personal souvenirs & alcohol beyond welcome/farewell toasts'],
+        stay: 'Authentic family-run ryokans featuring futon/Western bedding options, tatami lounges, and private/public mineral hot springs.',
+        airport: 'Arrive via Osaka Kansai (KIX) or Tokyo Haneda (HND) with easy bullet train access to Kyoto.',
+        packing: 'Comfortable trail walking shoes, slip-on shoes for temple/ryokan entries, light rain shell, and breathable layers.',
+        food: 'Fresh mountain vegetables, handmade soba noodles, Hida tofu, matcha sweets, and delicate multi-course kaiseki dinners.'
+      },
+      {
+        id: 'azores',
+        num: '03',
+        name: 'The Azores',
+        country: 'Portugal',
+        region: 'Europe',
+        featured: true,
+        price: 2650,
+        days: 6,
+        difficulty: 'Easy – Moderate',
+        difficultyKey: 'Easy',
+        seasons: ['Q2', 'Q3', 'Q4'],
+        bestMonths: 'May – October',
+        departures: ['May 20 – 25, 2027', 'July 10 – 15, 2027', 'September 18 – 23, 2027'],
+        image: 'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=1000&q=80',
+        shortDesc: 'Follow pristine crater lakes, lush trails, and volcanic paths along Atlantic coastal cliffs.',
+        tagline: 'Six days on São Miguel Island exploring emerald calderas, geothermal hot springs, tea plantations, and wild ocean cliffs.',
+        overview: 'Floating in the mid-Atlantic, Portugal’s Azores feel like a secret world of hydrangea-lined lanes, steaming volcanic springs, and dramatic emerald crater lakes. This 6-day slow-travel escape bases you in two charming coastal boutique properties so you can unpack once, hike iconic caldera rims, soak in iron-rich thermal pools, and savor Atlantic seafood.',
+        highlights: [
+          'Hike the emerald & cobalt twin crater rims of Sete Cidades',
+          'Soak in lush botanical thermal pools in volcanic Furnas Valley',
+          'Visit Europe’s oldest family-run organic tea plantation',
+          'Ethically guided whale & dolphin watching boat excursion'
+        ],
+        itinerary: [
+          { day: 'Day 1', title: 'Welcome to Ponta Delgada', desc: 'Arrive on São Miguel Island and transfer to your coastal boutique manor. Stroll cobblestone lanes and enjoy fresh grilled limpets and Azorean volcanic wines.' },
+          { day: 'Day 2', title: 'Sete Cidades Crater Rim Walk (8 km)', desc: 'Hike along the dramatic caldera ridge overlooking the green and blue twin lakes. Descend to the lakeside village for a relaxed picnic lunch.' },
+          { day: 'Day 3', title: 'Atlantic Whale Watching & Coastal Cliffs', desc: 'Head out with marine biologists to spot resident sperm whales and dolphins. Spend the afternoon swimming in natural lava rock ocean pools.' },
+          { day: 'Day 4', title: 'Furnas Valley, Cozido & Thermal Springs', desc: 'Explore steaming fumaroles and taste traditional Cozido stew slow-cooked underground by volcanic heat. Unwind in the warm botanical waters of Terra Nostra Park.' },
+          { day: 'Day 5', title: 'Gorreana Tea Estates & Nordeste Trails', desc: 'Walk terraced coastal tea fields and lush fern waterfalls in the island’s wild northeast. Gather for a seaside farewell feast.' },
+          { day: 'Day 6', title: 'Slow Morning & Departure', desc: 'Enjoy fresh Azorean pineapple and espresso overlooking the ocean before your transfer to Ponta Delgada Airport (PDL).' }
+        ],
+        included: ['5 nights in design-forward Azorean eco-boutique hotels', 'Daily island breakfasts, 4 lunches & 4 dinners with local wine', 'Local Azorean naturalist guide & private minibus transport', 'Thermal pool entries, tea tasting & marine biologist boat trip'],
+        excluded: ['Flights to Ponta Delgada (PDL)', 'Travel insurance', 'Personal expenses & 1 free-evening dinner'],
+        stay: 'Restored 19th-century coastal manor house and a tranquil geothermal valley eco-lodge surrounded by gardens.',
+        airport: 'Direct flights available to Ponta Delgada (PDL) from Lisbon, Boston, New York, and London.',
+        packing: 'Grip-sole hiking shoes, dark swimsuit (for mineral-rich thermal waters!), light rain jacket, and windbreaker.',
+        food: 'Fresh Atlantic tuna, grass-fed island cheeses, sweet Azorean pineapple, volcanic-steamed stews, and crisp basalt-soil white wines.'
+      },
+      {
+        id: 'scotland',
+        num: '04',
+        name: 'Scottish Highlands & Skye',
+        country: 'Scotland',
+        region: 'Europe',
+        featured: false,
+        price: 2980,
+        days: 7,
+        difficulty: 'Moderate',
+        difficultyKey: 'Moderate',
+        seasons: ['Q2', 'Q3'],
+        bestMonths: 'May – September',
+        departures: ['May 15 – 21, 2027', 'August 12 – 18, 2027'],
+        image: 'https://images.unsplash.com/photo-1506377585622-bedcbb027afc?auto=format&fit=crop&w=1000&q=80',
+        shortDesc: 'Wander misty glens, sea-cliff trails, and fireside Highland pubs on the Isle of Skye.',
+        tagline: 'Moorland trails, dramatic sea stacks, single-malt distilleries, and warm Highland hospitality.',
+        overview: 'Experience the untamed beauty of Glencoe and the Isle of Skye at a walking pace. Avoid the tour-bus viewpoints by hitting the Quiraing and Old Man of Storr at golden hour, staying in cozy whitewashed lochside inns with peat fires and live folk music.',
+        highlights: ['Sunrise walk along Skye’s Quiraing ridge', 'Private tasting at an independent coastal whisky distillery', 'Boat trip to remote Loch Coruisk in the Cuillin Hills', 'Lochside boutique inns with fresh Hebridean seafood'],
+        itinerary: [
+          { day: 'Day 1', title: 'Inverness to Glencoe', desc: 'Meet in Inverness and journey along Loch Ness into the dramatic peaks of Glencoe. Welcome dinner by a crackling fireplace.' },
+          { day: 'Day 2', title: 'The Lost Valley Walk (6 km)', desc: 'Hike into Coire Gabhail, the hidden hanging valley of Clan MacDonald, surrounded by towering cliffs and rushing burns.' },
+          { day: 'Day 3', title: 'Ferry to the Isle of Skye', desc: 'Cross the sea to Skye via the historic Glenelg ferry. Settle into our harborfront inn in Portree.' },
+          { day: 'Day 4', title: 'The Quiraing & Trotternish Ridge (8 km)', desc: 'Walk one of Britain’s most otherworldly landscapes of basalt pinnacles and sweeping sea views over the Hebrides.' },
+          { day: 'Day 5', title: 'Loch Coruisk Boat & Coastal Trail', desc: 'Sail from Elgol past seal colonies into the amphitheater of the Black Cuillin mountains for a picnic walk.' },
+          { day: 'Day 6', title: 'Talisker Bay & Distillery Farewell', desc: 'Stroll black-sand beaches followed by a private warehouse whisky tasting and farewell Hebridean seafood dinner.' },
+          { day: 'Day 7', title: 'Return to Inverness', desc: 'Scenic drive past Eilean Donan Castle back to Inverness station/airport by early afternoon.' }
+        ],
+        included: ['6 nights in charming Highland & lochside inns', 'Full Scottish breakfasts, 4 picnic lunches & 5 dinners', 'Local Scottish mountain leader & private transport', 'Boat excursion & private distillery tasting'],
+        excluded: ['Flights/trains to Inverness', 'Travel insurance', 'Extra pub drinks'],
+        stay: 'Historic stone Highland lodges and family-owned coastal inns with loch views.',
+        airport: 'Inverness Airport (INV) or easy direct train from Edinburgh.',
+        packing: 'Waterproof boots, reliable rain shell & trousers, warm wool layers, and a sense of adventure.',
+        food: 'Hand-dived scallops, Cullen skink, artisan shortbread, Highland venison, and small-batch single malts.'
+      },
+      {
+        id: 'oaxaca',
+        num: '05',
+        name: 'Oaxaca & Sierra Norte',
+        country: 'Mexico',
+        region: 'Americas',
+        featured: false,
+        price: 2790,
+        days: 8,
+        difficulty: 'Easy – Moderate',
+        difficultyKey: 'Easy',
+        seasons: ['Q1', 'Q4'],
+        bestMonths: 'November – March',
+        departures: ['November 12 – 19, 2027', 'February 14 – 21, 2027'],
+        image: 'https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?auto=format&fit=crop&w=1000&q=80',
+        shortDesc: 'Cloud-forest village trails, ancestral mezcal palenques, and vibrant Zapotec culinary markets.',
+        tagline: 'Blend cloud-forest village hikes in the Pueblos Mancomunados with Oaxaca’s extraordinary food and craft heritage.',
+        overview: 'This 8-day cultural and walking journey pairs the architectural beauty of Oaxaca City with community-run cloud forest trails high in the Sierra Norte mountains. Hike between indigenous Zapotec villages, cook traditional mole with local matriarchs, and visit small-batch artisanal mezcal producers.',
+        highlights: ['3-day community-guided cloud forest hike in Sierra Norte', 'Hands-on mole & heirloom corn cooking class', 'Private visits with Teotitlán del Valle textile weavers', 'Boutique courtyard hotels & pine-scented mountain cabins'],
+        itinerary: [
+          { day: 'Day 1', title: 'Oaxaca City Arrival', desc: 'Check into a restored colonial courtyard hotel. Evening street-food & courtyard welcome dinner.' },
+          { day: 'Day 2', title: 'Markets, Mole & Zapotec Artisans', desc: 'Explore bustling Mercado 20 de Noviembre and cook alongside a local chef in a sunlit garden kitchen.' },
+          { day: 'Day 3', title: 'Teotitlán Weavers & Mezcal Palenque', desc: 'Learn natural cochineal dyeing with master weavers and taste wild-agave mezcal straight from clay stills.' },
+          { day: 'Day 4', title: 'Into the Sierra Norte Cloud Forest', desc: 'Ascend to 2,800m and walk mossy pine trails to our first community eco-lodge in Cuajimoloyas.' },
+          { day: 'Day 5', title: 'Village-to-Village Forest Trek (9 km)', desc: 'Hike with local Zapotec guides through bromeliad-draped canyons to Latuvi, enjoying trout lunch by a mountain stream.' },
+          { day: 'Day 6', title: 'Temazcal Steam Lodge & Valley Return', desc: 'Optional traditional herbal temazcal sauna before descending back to Oaxaca City.' },
+          { day: 'Day 7', title: 'Monte Albán at Dawn & Farewell Feast', desc: 'Explore the ancient Zapotec hilltop ruins before crowds arrive. Celebratory tasting-menu farewell dinner.' },
+          { day: 'Day 8', title: 'Coffee & Departure', desc: 'Slow morning with Oaxacan hot chocolate and airport transfers.' }
+        ],
+        included: ['7 nights in boutique courtyard hotels & eco-cabins', 'All breakfasts, 6 lunches & 6 dinners', 'Local Oaxacan & Zapotec trail guides', 'Cooking class, mezcal & weaver visits, all transport'],
+        excluded: ['Flights to Oaxaca (OAX)', 'Travel insurance', 'Personal artisan purchases'],
+        stay: 'Sun-drenched colonial boutique hotel in Oaxaca Centro plus cozy fireplace cabins in the Sierra Norte.',
+        airport: 'Oaxaca International Airport (OAX), 20 minutes from town.',
+        packing: 'Light trail shoes, sun hat, warm fleece for cool mountain evenings, and reusable water bottle.',
+        food: 'Seven traditional moles, tlayudas, heirloom corn tortillas, artisanal mezcal, and stone-ground chocolate.'
+      },
+      {
+        id: 'patagonia',
+        num: '06',
+        name: 'Patagonia — El Chaltén',
+        country: 'Argentina',
+        region: 'Americas',
+        featured: false,
+        price: 3650,
+        days: 8,
+        difficulty: 'Challenging',
+        difficultyKey: 'Challenging',
+        seasons: ['Q1', 'Q4'],
+        bestMonths: 'November – March',
+        departures: ['December 4 – 11, 2027', 'February 20 – 27, 2027'],
+        image: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80',
+        shortDesc: 'Granite spires, glacier-fed turquoise lagoons, and starry nights under the Fitz Roy massif.',
+        tagline: 'Eight exhilarating days hiking Argentina’s trekking capital with boutique estancia stays and Argentine asado.',
+        overview: 'Base yourself at the foot of Mount Fitz Roy and Cerro Torre without sacrificing comfort. Each morning, step directly onto world-class glacial trails; each evening, return to warm wooden lodges, Malbec by the fire, and panoramic views of the Southern Patagonian Ice Field.',
+        highlights: ['Guided trek to Laguna de los Tres beneath Mt. Fitz Roy', 'Private boat & ice-edge walk at Perito Moreno Glacier', '2 nights on a historic working Patagonian estancia', 'Traditional lamb asado & Argentine wine tastings'],
+        itinerary: [
+          { day: 'Day 1', title: 'El Calafate & Estancia Welcome', desc: 'Arrive in El Calafate and transfer to a remote lakeside estancia. Sunset welcome dinner with Patagonian Malbec.' },
+          { day: 'Day 2', title: 'Perito Moreno Glacier', desc: 'Explore the thunderous blue ice walls by private morning boat and scenic wooden balconies.' },
+          { day: 'Day 3', title: 'Scenic Drive to El Chaltén', desc: 'Follow legendary Route 40 along turquoise Lake Viedma into El Chaltén. Warm-up walk to Chorillo del Salto waterfall.' },
+          { day: 'Day 4', title: 'Laguna Torre Glacial Trail (14 km)', desc: 'Walk through lenga beech forests to a floating-iceberg lagoon framed by the needle spire of Cerro Torre.' },
+          { day: 'Day 5', title: 'Rest Day & Lago del Desierto', desc: 'Take a gentle boat cruise across an emerald alpine fjord or relax at local craft breweries and bakeries.' },
+          { day: 'Day 6', title: 'Laguna de los Tres — Fitz Roy (18 km)', desc: 'Our crowning day hike ascending to the iconic turquoise glacial lake right beneath the granite walls of Fitz Roy.' },
+          { day: 'Day 7', title: 'Loma del Pliegue Tumbado & Farewell Asado', desc: 'Panoramic ridge walk with 360-degree massif views, capped off by an open-fire Patagonian asado feast.' },
+          { day: 'Day 8', title: 'Departure via El Calafate', desc: 'Morning transfer back to El Calafate Airport (FTE) for onward flights to Buenos Aires.' }
+        ],
+        included: ['7 nights in boutique lodges & historic estancia', 'All breakfasts, trail lunches & 6 hearty dinners', 'Certified Patagonian trekking guide & park permits', 'All private transfers & Perito Moreno boat cruise'],
+        excluded: ['Flights to El Calafate (FTE)', 'Travel insurance', 'Personal gear rentals'],
+        stay: 'Warm timber mountain lodges in El Chaltén and a secluded lakefront estancia.',
+        airport: 'El Calafate Airport (FTE), direct flights from Buenos Aires.',
+        packing: 'Sturdy waterproof hiking boots, windproof shell, trekking poles, warm beanie/gloves, and sunglasses.',
+        food: 'Grass-fed Argentine steaks, handmade empanadas, calafate berry tarts, and Mendoza Malbec.'
+      },
+      {
+        id: 'morocco',
+        num: '07',
+        name: 'Atlas Mountains & Essaouira',
+        country: 'Morocco',
+        region: 'Africa',
+        featured: false,
+        price: 2450,
+        days: 7,
+        difficulty: 'Moderate',
+        difficultyKey: 'Moderate',
+        seasons: ['Q1', 'Q2', 'Q4'],
+        bestMonths: 'March – May & Oct – Nov',
+        departures: ['March 18 – 24, 2027', 'October 22 – 28, 2027'],
+        image: 'https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1000&q=80',
+        shortDesc: 'Terraced Amazigh valleys, mint tea on mountain rooftops, and breezy Atlantic medinas.',
+        tagline: 'Journey from Marrakech’s lantern-lit riads to High Atlas walnut groves and the whitewashed coastal breeze of Essaouira.',
+        overview: 'Trade hectic tourist circuits for mountain silence and sea air. Walk ancient mule tracks linking red-earth Amazigh villages in the High Atlas with local guides, share home-cooked tagines on sunlit terraces, and end your week unwinding in the artistic coastal medina of Essaouira.',
+        highlights: ['Guided ridge & valley walks in Toubkal National Park', 'Home-cooked Amazigh family lunch in a remote mountain village', '2 nights in a historic whitewashed Essaouira riad', 'Sunset rooftop welcome dinner in Marrakech'],
+        itinerary: [
+          { day: 'Day 1', title: 'Marrakech Riad Welcome', desc: 'Settle into a serene courtyard riad inside the medina. Evening guided food walk and rooftop welcome dinner.' },
+          { day: 'Day 2', title: 'Into the High Atlas — Ouirgane Valley', desc: 'Drive 90 minutes into juniper-scented hills. Afternoon walk through olive groves and salt-pan villages.' },
+          { day: 'Day 3', title: 'Azzaden Valley Trek (10 km)', desc: 'Hike past red-clay terraced villages and walnut orchards with breathtaking views of Mount Toubkal.' },
+          { day: 'Day 4', title: 'Amazigh Hospitality & Mint Tea', desc: 'Walk high mountain passes and dine with a local Amazigh family on freshly baked flatbread and saffron tagine.' },
+          { day: 'Day 5', title: 'Argan Valleys to Coastal Essaouira', desc: 'Journey west to the breezy Atlantic coast, stopping at a women-run argan oil cooperative along the way.' },
+          { day: 'Day 6', title: 'Coastal Walk & Medina Wandering', desc: 'Morning beach walk to historic dunes, followed by free time for woodcarving galleries and a harbourside seafood farewell.' },
+          { day: 'Day 7', title: 'Return to Marrakech', desc: 'Relaxed coastal breakfast and private transfer back to Marrakech Menara Airport (RAK).' }
+        ],
+        included: ['6 nights in handpicked riads & Atlas eco-lodges', 'All breakfasts, 5 lunches & 5 dinners', 'Licensed Moroccan mountain guide & private A/C vehicle', 'Mule luggage support on mountain walks'],
+        excluded: ['Flights to Marrakech (RAK)', 'Travel insurance', 'Hammam spa add-ons & personal tips'],
+        stay: 'Intimate courtyard riads in Marrakech & Essaouira plus a panoramic Atlas kasbah eco-lodge.',
+        airport: 'Marrakech Menara Airport (RAK).',
+        packing: 'Breathable trail clothes, hiking shoes, sun hat, light scarf, and a warm sweater for mountain evenings.',
+        food: 'Slow-simmered lemon & olive tagines, warm khobz bread, spiced mint tea, and fresh Atlantic grilled sardines.'
+      },
+      {
+        id: 'norway',
+        num: '08',
+        name: 'Lofoten Islands',
+        country: 'Norway',
+        region: 'Europe',
+        featured: false,
+        price: 3490,
+        days: 6,
+        difficulty: 'Moderate',
+        difficultyKey: 'Moderate',
+        seasons: ['Q2', 'Q3'],
+        bestMonths: 'June – September',
+        departures: ['June 22 – 27, 2027', 'August 25 – 30, 2027'],
+        image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1000&q=80',
+        shortDesc: 'Crimson fishermen’s cabins, Arctic white-sand beaches, and granite peaks rising straight from the sea.',
+        tagline: 'Six days above the Arctic Circle hiking coastal ridges, kayaking glassy fjords, and sleeping in restored rorbuer cabins.',
+        overview: 'Set inside the Arctic Circle yet warmed by the Gulf Stream, Norway’s Lofoten archipelago is a surreal maze of jagged peaks, turquoise bays, and postcard-red fishing villages. Spend six golden-light days walking dramatic coastal summits, sea-kayaking quiet fjords, and savoring Nordic coastal cuisine.',
+        highlights: ['Stay in historic waterfront rorbuer fishermen’s cabins', 'Hike to secluded Kvalvika Beach & Reinebringen views', 'Guided Arctic fjord sea-kayaking expedition', 'Wood-fired fjord sauna & cold plunge experience'],
+        itinerary: [
+          { day: 'Day 1', title: 'Arrive in Svolvær & Harbour Welcome', desc: 'Meet in Lofoten’s lively harbour town and settle into waterfront cabins. Nordic seafood welcome dinner.' },
+          { day: 'Day 2', title: 'Henningsvær & Fjord Kayaking', desc: 'Paddle sheltered emerald coves ringed by towering granite walls, then wander the artsy fishing village of Henningsvær.' },
+          { day: 'Day 3', title: 'Kvalvika Beach & Ryten Ridge (9 km)', desc: 'Hike over a coastal pass to an uninhabited Arctic white-sand cove framed by vertical cliffs.' },
+          { day: 'Day 4', title: 'Reine & Sakrisøy Villages', desc: 'Explore the dramatic southern fjords, take a wooden boat into Kirkefjord, and enjoy a wood-fired sauna by the water.' },
+          { day: 'Day 5', title: 'Offersøykammen Summit & Farewell Feast', desc: 'Walk a panoramic ridge overlooking endless islands and midnight-sun skies. Celebrate with a farm-to-fjord farewell dinner.' },
+          { day: 'Day 6', title: 'Departure from Svolvær or Leknes', desc: 'Morning coffee on the pier before airport transfers.' }
+        ],
+        included: ['5 nights in restored waterfront rorbuer & Nordic boutique hotels', 'All breakfasts, 4 lunches & 4 dinners', 'Local Norwegian guide, kayak gear & fjord boat charter', 'Wood-fired sauna session & all island transfers'],
+        excluded: ['Flights to Svolvær (SVJ) or Leknes (LKN)', 'Travel insurance', 'Alcoholic beverages'],
+        stay: 'Authentic red-timber rorbuer cabins built on stilts right over the calm fjord waters.',
+        airport: 'Svolvær (SVJ) or Leknes (LKN) via Bodø or Oslo.',
+        packing: 'Waterproof hiking boots, merino base layers, wind/rain jacket, and swimsuit for the fjord sauna.',
+        food: 'Fresh Arctic cod, wild cloudberries, warm cardamom cinnamon buns, and locally roasted Nordic coffee.'
+      },
+      {
+        id: 'newzealand',
+        num: '09',
+        name: 'South Island Fjords',
+        country: 'New Zealand',
+        region: 'Oceania',
+        featured: false,
+        price: 4350,
+        days: 10,
+        difficulty: 'Moderate',
+        difficultyKey: 'Moderate',
+        seasons: ['Q1', 'Q4'],
+        bestMonths: 'November – April',
+        departures: ['January 15 – 24, 2027', 'March 5 – 14, 2027'],
+        image: 'https://images.unsplash.com/photo-1469521669194-babb45599def?auto=format&fit=crop&w=1000&q=80',
+        shortDesc: 'Ancient rainforests, Routeburn alpine passes, and overnight sailing in Doubtful Sound.',
+        tagline: 'Ten unhurried days across Fiordland, Wanaka, and Mount Cook with boutique wilderness lodges and Great Walk day hikes.',
+        overview: 'New Zealand’s South Island rewards those who linger. Rather than racing around the entire island in a bus, we focus deeply on the Southern Alps and Fiordland—walking iconic sections of the Routeburn and Hooker Valley tracks, spending a silent night aboard a small ship in Doubtful Sound, and tasting Central Otago Pinot Noir.',
+        highlights: ['Day hikes on the Routeburn & Kepler Great Walks', 'Overnight wilderness cruise in remote Doubtful Sound', 'Stargazing inside Aoraki / Mount Cook Dark Sky Reserve', 'Central Otago boutique vineyard lunch'],
+        itinerary: [
+          { day: 'Day 1', title: 'Queenstown Lakeside Welcome', desc: 'Arrive in Queenstown and unwind at a quiet lakefront boutique lodge. Welcome dinner overlooking The Remarkables.' },
+          { day: 'Day 2', title: 'Routeburn Track — Key Summit (8 km)', desc: 'Walk through mossy silver-beech rainforest to alpine tarns with 360-degree views of Fiordland peaks.' },
+          { day: 'Day 3', title: 'Kepler Track & Te Anau', desc: 'Stroll glacial river trails along Lake Te Anau with a local conservationist guide.' },
+          { day: 'Day 4', title: 'Doubtful Sound Overnight Cruise', desc: 'Sail deep into the silent "Sound of Silence," kayaking past waterfalls and spotting Fiordland crested penguins.' },
+          { day: 'Day 5', title: 'Central Otago Wine Country to Wanaka', desc: 'Stop at a family-owned organic Pinot Noir estate for a vineyard lunch before arriving in lakeside Wanaka.' },
+          { day: 'Day 6', title: 'Rob Roy Glacier Valley Walk (10 km)', desc: 'Cross swing bridges into Mount Aspiring National Park to view hanging blue glaciers and cheeky kea parrots.' },
+          { day: 'Day 7', title: 'Slow Day in Wanaka', desc: 'Free day to paddleboard, cycle the lakefront, or browse artisan bookshops and cafes.' },
+          { day: 'Day 8', title: 'Lindis Pass to Aoraki / Mount Cook', desc: 'Walk the boardwalks of Hooker Valley beneath New Zealand’s highest peak, followed by a private dark-sky stargazing session.' },
+          { day: 'Day 9', title: 'Tasman Glacier & Farewell Dinner', desc: 'Morning glacial-lake boat trip and a celebratory Southern Alps farewell feast.' },
+          { day: 'Day 10', title: 'Departure via Queenstown or Christchurch', desc: 'Scenic morning transfer for onward flights.' }
+        ],
+        included: ['8 nights in boutique lodges + 1 night Doubtful Sound cruise', 'All breakfasts, 7 lunches & 7 dinners', 'Kiwi naturalist guide & all DOC park permits', 'Private transfers, kayaking & vineyard tasting'],
+        excluded: ['International flights to Queenstown (ZQN)', 'Travel insurance', 'Optional helicopter scenic flights'],
+        stay: 'Design-led lakeside lodges, eco-retreats, and a private-cabin wilderness vessel.',
+        airport: 'Fly into Queenstown (ZQN); depart from Queenstown (ZQN) or Christchurch (CHC).',
+        packing: 'Hiking boots, quick-dry layers, rain jacket, sun protection, and warm fleece.',
+        food: 'Green-lipped mussels, Fiordland venison, artisanal flat whites, and world-renowned Central Otago Pinot Noir.'
+      },
+      {
+        id: 'bhutan',
+        num: '10',
+        name: 'Bhutan — Paro & Punakha',
+        country: 'Bhutan',
+        region: 'Asia',
+        featured: false,
+        price: 4600,
+        days: 8,
+        difficulty: 'Easy – Moderate',
+        difficultyKey: 'Easy',
+        seasons: ['Q1', 'Q2', 'Q4'],
+        bestMonths: 'March – May & Oct – Nov',
+        departures: ['April 2 – 9, 2027', 'October 8 – 15, 2027'],
+        image: 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1000&q=80',
+        shortDesc: 'Pine-clad Himalayan monasteries, fluttering prayer flags, and tranquil river-valley farmhouses.',
+        tagline: 'Eight serene days in the Land of the Thunder Dragon blending gentle Himalayan valley walks, living Buddhist heritage, and hot-stone baths.',
+        overview: 'Bhutan’s "High Value, Low Impact" philosophy aligns effortlessly with slow travel. Journey across prayer-flag passes from Thimphu to subtropical Punakha and misty Paro, walking quiet farm trails between centuries-old dzongs, sharing butter tea with monks, and culminating with an unhurried hike to cliffside Tiger’s Nest Monastery.',
+        highlights: ['Guided pilgrimage hike to Taktsang (Tiger’s Nest) Monastery', 'Traditional Bhutanese farmhouse dinner & herbal hot-stone bath', 'Walks through Phobjikha glacial valley & Punakha rice terraces', 'All Bhutan Sustainable Development Fees (SDF) & visas included'],
+        itinerary: [
+          { day: 'Day 1', title: 'Arrival in Paro & Drive to Thimphu', desc: 'Land amid Himalayan peaks and follow the river to Thimphu. Gentle stroll and welcome dinner of red rice and ema datshi.' },
+          { day: 'Day 2', title: 'Thimphu Heritage & Monastery Trail', desc: 'Hike up through blue-pine forest to Cheri Monastery, then visit traditional handmade paper studios.' },
+          { day: 'Day 3', title: 'Dochula Pass to Punakha Valley', desc: 'Cross the 3,100m mountain pass adorned with 108 chortens. Descend into warm terraced valleys and cross Bhutan’s longest suspension bridge.' },
+          { day: 'Day 4', title: 'Punakha Dzong & Rice-Field Walk (6 km)', desc: 'Walk along riverbanks to Khamsum Yulley temple and explore Bhutan’s most majestic riverside fortress.' },
+          { day: 'Day 5', title: 'Glacial Phobjikha Valley', desc: 'Journey to a serene high-altitude conservation valley famous for black-necked cranes. Walk the peaceful Gangtey Nature Trail.' },
+          { day: 'Day 6', title: 'Return to Paro & Hot-Stone Bath', desc: 'Scenic mountain drive back to Paro Valley. Relax in a traditional wood-fired herbal hot-stone bath at a local farmhouse.' },
+          { day: 'Day 7', title: 'Tiger’s Nest Monastery Hike (7 km)', desc: 'Ascend through pine forests to the iconic cliffside monastery clinging 900m above the valley floor. Celebratory farewell dinner.' },
+          { day: 'Day 8', title: 'Departure from Paro', desc: 'Morning blessings and transfer to Paro International Airport (PBH).' }
+        ],
+        included: ['7 nights in serene Bhutanese boutique lodges', 'All meals (breakfast, lunch & dinner daily)', 'Bhutan visa, $100/day Sustainable Development Fee & all permits', 'Licensed Bhutanese cultural guide, private vehicle & hot-stone bath'],
+        excluded: ['Flights into Paro (PBH) via Bangkok, Delhi, or Kathmandu', 'Travel insurance', 'Personal tips & drinks'],
+        stay: 'Peaceful timber-and-stone heritage lodges overlooking pine forests and terraced valleys.',
+        airport: 'Paro International Airport (PBH) via Drukair or Bhutan Airlines.',
+        packing: 'Comfortable hiking shoes, modest temple-ready layers, warm evening jacket, and sun protection.',
+        food: 'Organic red rice, buckwheat pancakes, mild/spicy chili-cheese stews, momos, and warming butter tea.'
+      }
+    ];
+
+    // Navigation State
+    let currentPage = 'home';
+    let previousPageBeforeDetail = 'home';
+    let currentDetailItem = null;
+
+    // Initialize Page Content
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFeaturedDestinations();
+      renderAllDestinations('All');
+      renderTripsPage();
+    });
+
+    // Helper: Format Currency
+    function formatPrice(num) {
+      return '$' + num.toLocaleString('en-US');
+    }
+
+    // Build Reusable Destination Card HTML
+    function createCardHTML(item, showPrice = false) {
+      return `
+        <div class="col-lg-4 col-md-6">
+          <div class="card destination-card" onclick="openPackageDetail('${item.id}')">
+            <div class="card-img-wrapper">
+              <span class="card-badge">${item.num}</span>
+              ${showPrice ? `<span class="card-price-badge">From ${formatPrice(item.price)}</span>` : ''}
+              <img src="${item.image}" alt="${item.name}" loading="lazy">
+            </div>
+            <div class="card-meta">${item.country} / ${item.region}</div>
+            <h4 class="card-title">
+              <span>${item.name}</span>
+              <i class="bi bi-arrow-up-right"></i>
+            </h4>
+            <p class="card-description">${item.shortDesc}</p>
+            <div class="card-footer-meta">
+              ${item.days} Days &nbsp;•&nbsp; ${item.difficulty} &nbsp;•&nbsp; ${formatPrice(item.price)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Render 3 Featured Destinations on Home Page
+    function renderFeaturedDestinations() {
+      const container = document.getElementById('featuredDestinationsGrid');
+      const featured = destinationsData.filter(d => d.featured);
+      container.innerHTML = featured.map(d => createCardHTML(d, false)).join('');
+    }
+
+    // Render All 10 Destinations Page
+    function renderAllDestinations(region = 'All') {
+      const container = document.getElementById('allDestinationsGrid');
+      const countLabel = document.getElementById('destinationsCountLabel');
+      const filtered = region === 'All'
+        ? destinationsData
+        : destinationsData.filter(d => d.region === region);
+
+      countLabel.textContent = `Showing ${filtered.length} destination${filtered.length === 1 ? '' : 's'}`;
+      container.innerHTML = filtered.map(d => createCardHTML(d, true)).join('');
+    }
+
+    function filterDestinationsByRegion(region, btnEl) {
+      document.querySelectorAll('#regionFilterButtons .filter-pill').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      renderAllDestinations(region);
+    }
+
+    // Render Small-Group Trips Page (with active filters)
+    function renderTripsPage() {
+      const destFilter = document.getElementById('tripsFilterDest').value;
+      const whenFilter = document.getElementById('tripsFilterWhen').value;
+      const diffFilter = document.getElementById('tripsFilterDifficulty').value;
+
+      const filtered = destinationsData.filter(item => {
+        const matchDest = destFilter === 'all' || item.id === destFilter;
+        const matchWhen = whenFilter === 'all' || item.seasons.includes(whenFilter);
+        const matchDiff = diffFilter === 'all' || item.difficultyKey === diffFilter;
+        return matchDest && matchWhen && matchDiff;
+      });
+
+      const summary = document.getElementById('activeSearchSummary');
+      summary.innerHTML = `<span>Showing <strong>${filtered.length}</strong> small-group trip${filtered.length === 1 ? '' : 's'} matching your preferences</span>`;
+
+      const grid = document.getElementById('tripsGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-12 text-center py-5">
+            <i class="bi bi-compass fs-1 text-muted mb-3 d-block"></i>
+            <h4 class="serif-heading">No exact trips match that filter combo.</h4>
+            <p class="text-muted">Try selecting "Any Month" or resetting filters to explore all 10 small-group journeys.</p>
+            <button class="btn-explore mt-2" onclick="resetTripFilters()">Show All Trips</button>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = filtered.map(d => createCardHTML(d, true)).join('');
+      }
+    }
+
+    function resetTripFilters() {
+      document.getElementById('tripsFilterDest').value = 'all';
+      document.getElementById('tripsFilterWhen').value = 'all';
+      document.getElementById('tripsFilterDifficulty').value = 'all';
+      renderTripsPage();
+    }
+
+    // Home Floating Search Bar -> Jump to Filtered Trips Page
+    function runHomeSearch() {
+      const dest = document.getElementById('homeSearchDest').value;
+      const when = document.getElementById('homeSearchWhen').value;
+
+      document.getElementById('tripsFilterDest').value = dest;
+      document.getElementById('tripsFilterWhen').value = when;
+      document.getElementById('tripsFilterDifficulty').value = 'all';
+
+      renderTripsPage();
+      navigateTo('trips');
+    }
+
+    // Open Full Package & Whole Journey Detail Page
+    function openPackageDetail(id) {
+      const item = destinationsData.find(d => d.id === id);
+      if (!item) return;
+
+      if (currentPage !== 'detail') {
+        previousPageBeforeDetail = currentPage;
+      }
+      currentDetailItem = item;
+
+      // Populate Hero
+      document.getElementById('detailHero').style.backgroundImage = `url('${item.image}')`;
+      document.getElementById('detailRegion').textContent = `✦ ${item.country} / ${item.region}`;
+      document.getElementById('detailTitle').textContent = item.name;
+      document.getElementById('detailTagline').textContent = item.tagline;
+
+      // Populate Quick Stats
+      document.getElementById('statDuration').textContent = `${item.days} Days / ${item.days - 1} Nights`;
+      document.getElementById('statDifficulty').textContent = item.difficulty;
+      document.getElementById('statBestMonths').textContent = item.bestMonths;
+
+      // Populate Overview & Highlights
+      document.getElementById('detailOverview').textContent = item.overview;
+      document.getElementById('detailHighlights').innerHTML = item.highlights.map(h => `
+        <div class="col-md-6">
+          <div class="d-flex align-items-start gap-2 bg-white p-3 rounded border h-100">
+            <i class="bi bi-stars mt-1" style="color: var(--rust-orange);"></i>
+            <span class="small fw-medium">${h}</span>
+          </div>
+        </div>
+      `).join('');
+
+      // Populate Whole Journey Day-by-Day Timeline
+      document.getElementById('detailItineraryTimeline').innerHTML = item.itinerary.map(step => `
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-day-tag">${step.day}</div>
+            <h5 class="serif-heading mb-2">${step.title}</h5>
+            <p class="text-muted small mb-0" style="line-height: 1.65;">${step.desc}</p>
+          </div>
+        </div>
+      `).join('');
+
+      // Populate Included / Excluded
+      document.getElementById('detailIncluded').innerHTML = item.included.map(inc => `
+        <li><i class="bi bi-check2 text-success me-2 fw-bold"></i>${inc}</li>
+      `).join('');
+      document.getElementById('detailExcluded').innerHTML = item.excluded.map(exc => `
+        <li><i class="bi bi-x text-secondary me-2"></i>${exc}</li>
+      `).join('');
+
+      // Practical Details
+      document.getElementById('detailStay').textContent = item.stay;
+      document.getElementById('detailAirport').textContent = item.airport;
+      document.getElementById('detailPacking').textContent = item.packing;
+      document.getElementById('detailFood').textContent = item.food;
+
+      // Sidebar Booking Card
+      document.getElementById('sidebarPrice').textContent = formatPrice(item.price);
+      document.getElementById('reserveDate').innerHTML = item.departures.map(dep => `<option>${dep}</option>`).join('');
+      document.getElementById('reserveCount').value = '2';
+      document.getElementById('reserveConfirmation').classList.add('d-none');
+      updateSidebarTotal();
+
+      navigateTo('detail');
+    }
+
+    function updateSidebarTotal() {
+      if (!currentDetailItem) return;
+      const count = parseInt(document.getElementById('reserveCount').value, 10) || 1;
+      document.getElementById('sidebarTotal').textContent = formatPrice(currentDetailItem.price * count);
+    }
+
+    function handleQuickReserve(e) {
+      e.preventDefault();
+      document.getElementById('reserveConfirmation').classList.remove('d-none');
+    }
+
+    function goBackFromDetail() {
+      navigateTo(previousPageBeforeDetail || 'home');
+    }
+
+    // Main SPA Page Router
+    function navigateTo(pageName) {
+      currentPage = pageName;
+
+      // Hide all pages, show target
+      document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active'));
+      const target = document.getElementById(`page-${pageName}`);
+      if (target) target.classList.add('active');
+
+      // Update active nav link highlight
+      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active-nav'));
+      const activeLink = document.getElementById(`nav-${pageName}`);
+      if (activeLink) activeLink.classList.add('active-nav');
+
+      // Collapse mobile navbar if open
+      const navCollapse = document.getElementById('navbarNav');
+      if (navCollapse.classList.contains('show')) {
+        bootstrap.Collapse.getInstance(navCollapse)?.hide();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Newsletter Subscribe Handler (Removes Subscribe button & shows "You are subscribed")
+    function handleSubscribe(e) {
+      e.preventDefault();
+      const emailInput = document.getElementById('newsletterEmail');
+      if (!emailInput.value.trim()) return;
+
+      const form = document.getElementById('newsletterForm');
+      const btn = document.getElementById('subscribeBtn');
+      const msg = document.getElementById('subscribedMessage');
+      const disclaimer = document.getElementById('newsletterDisclaimer');
+
+      // Remove the Subscribe button and hide the form
+      if (btn) btn.remove();
+      form.classList.add('d-none');
+      disclaimer.classList.add('d-none');
+
+      // Show confirmation state
+      msg.classList.remove('d-none');
+    }
+
+    // Plan a Trip Modal Form Handler
+    function handlePlanTripSubmit(e) {
+      e.preventDefault();
+      document.getElementById('planTripForm').classList.add('d-none');
+      document.getElementById('planTripSuccess').classList.remove('d-none');
+    }
+
+    // Reset modal when closed so it can be reused
+    document.getElementById('planTripModal').addEventListener('hidden.bs.modal', () => {
+      document.getElementById('planTripForm').reset();
+      document.getElementById('planTripForm').classList.remove('d-none');
+      document.getElementById('planTripSuccess').classList.add('d-none');
+    });
+  </script>
+</body>
+</html>
